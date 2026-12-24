@@ -1,0 +1,53 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="iljasrb <173992839+iljasrb@users.noreply.github.com>"
+pkgname=device-motorola-bronco
+pkgdesc="Motorola ThinkPhone"
+pkgver=1
+pkgrel=0
+url="https://github.com/sm8475/bronco"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+# soc-qcom sets the clock and the radio addresses, soc-qcom-modem starts the modem's servers.
+depends="
+	firmware-motorola-bronco
+	hexagonrpcd
+	linux-postmarketos-qcom-sm8475
+	mkbootimg
+	postmarketos-base
+	soc-qcom
+	soc-qcom-modem
+"
+makedepends="devicepkg-dev"
+subpackages="$pkgname-openrc"
+install="$pkgname-openrc.post-install $pkgname-openrc.post-upgrade"
+source="
+	81-libssc-motorola-bronco.rules
+	deviceinfo
+	hexagonrpcd-sdsp.conf
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+
+	install -Dm644 "$srcdir"/81-libssc-motorola-bronco.rules \
+		-t "$pkgdir"/usr/lib/udev/rules.d
+	install -Dm644 "$srcdir"/hexagonrpcd-sdsp.conf \
+		-t "$pkgdir"/usr/share/hexagonrpcd
+}
+
+openrc() {
+	install_if="$pkgname=$pkgver-r$pkgrel openrc"
+	depends="hexagonrpcd-openrc openrc"
+	mkdir -p "$subpkgdir"
+}
+
+sha512sums="
+1d0d837ee8060a356a3888dc9beb8f4b7eb824b90a971c9fd93b94e8925353dc303c671c3daba3f03985e94acd29dd69035f86060730dd8bf26374f937340c74  81-libssc-motorola-bronco.rules
+c2d1230dbf403444aeb91e76c6be199edfdb931b73a4854359fcd286fce8c85141aa2d8e95e1dbabb18580f84c767cc7f9dae2f98dbd83ac81d1bb426a539fdf  deviceinfo
+da8c0e1699b349c56d889d6d289f167c820725f60e6bad07d251bcd4ae3b5c88c62a3761e9923cdc56d7b975f4f90c126391e0d827a31ccfdf7614b2ab9a305a  hexagonrpcd-sdsp.conf
+"

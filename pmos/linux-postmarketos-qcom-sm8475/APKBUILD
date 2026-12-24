@@ -1,0 +1,57 @@
+maintainer="iljasrb <173992839+iljasrb@users.noreply.github.com>"
+pkgname=linux-postmarketos-qcom-sm8475
+pkgver=7.4.0
+pkgrel=0
+_commit="15dae1de1ce43efdcf45945aa3ea293541707e43"
+pkgdesc="Mainline kernel for the ThinkPhone (Beatrice)"
+arch="aarch64"
+_carch="arm64"
+url="https://github.com/sm8475/linux"
+license="GPL-2.0-only"
+options="!strip !check !tracedeps pmb:cross-native"
+makedepends="
+	bison
+	clang
+	findutils
+	flex
+	linux-headers
+	lld
+	llvm
+	openssl-dev
+	perl
+	postmarketos-installkernel
+	python3
+	rust
+	rust-bindgen
+	rust-src
+	zstd
+"
+source="linux-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+builddir="$srcdir/linux-$_commit"
+
+_make() {
+	unset LDFLAGS
+	make ARCH="$_carch" LLVM=1 LOCALVERSION=-beatrice-r13+ \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1))-postmarketos" "$@"
+}
+
+build() {
+	_make sm8475_defconfig
+	_make
+}
+
+package() {
+	mkdir -p "$pkgdir"/boot
+	_make zinstall modules_install dtbs_install \
+		INSTALL_PATH="$pkgdir"/boot \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs
+	rm -f "$pkgdir"/usr/lib/modules/*/build
+	install -Dm644 include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/postmarketos-qcom-sm8475/kernel.release
+}
+
+sha512sums="
+71ce547185739c92ddd681d5cc4cb0e8f9c497356e970e460223fa4a00c5f0d9b0bc144eb68a79b1833e5da6a4815970dc7ddc2ba017527eb355372b9b4f7f6c  linux-15dae1de1ce43efdcf45945aa3ea293541707e43.tar.gz
+"

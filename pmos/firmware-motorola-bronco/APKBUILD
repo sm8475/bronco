@@ -1,0 +1,24 @@
+maintainer="iljasrb <173992839+iljasrb@users.noreply.github.com>"
+pkgname=firmware-motorola-bronco
+pkgver=20261224
+pkgrel=0
+_commit="b9dafb586e24406186b15b82fc090a57d6f820bb"
+pkgdesc="Firmware for the Motorola ThinkPhone"
+url="https://github.com/sm8475/bronco-firmware"
+arch="aarch64"
+license="proprietary"
+options="!check !strip !archcheck !tracedeps pmb:cross-native"
+source="bronco-firmware-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+builddir="$srcdir/bronco-firmware-$_commit"
+
+package() {
+	# The kernel looks in updates/ first. Some names also exist in linux-firmware.
+	mkdir -p "$pkgdir"/usr/lib/firmware "$pkgdir"/usr/share/qcom/sm8475/motorola
+	cp -r firmware "$pkgdir"/usr/lib/firmware/updates
+	cp -r sensors "$pkgdir"/usr/share/qcom/sm8475/motorola/bronco
+	install -Dm644 LICENSES/LICENSE.qcom -t "$pkgdir"/usr/share/licenses/$pkgname
+}
+
+sha512sums="
+e442b6dea7688a533833b2692ee112f8019ce1242810c3e1c8b509895e6c307be61d07a27b8a274797fc81a3678980f6bdbc1864bb64503e06f797617eecc35f  bronco-firmware-b9dafb586e24406186b15b82fc090a57d6f820bb.tar.gz
+"

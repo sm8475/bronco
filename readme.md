@@ -1,3 +1,7 @@
+<p align="center"><img src="logo.png" width="200" alt="Logo"></p>
+
+<h3 align="center">Beatrice: ThinkPhone mainline kernel</h3>
+
 | Component | Driver | Progress | Open |
 |---|---|---|---|
 | **Linux overall** | postmarketOS | `███████░░░` 77% | average of its rows below |
@@ -19,7 +23,7 @@
 | Fingerprint | Egis ET528, trusted app | `████████░░` 88% | long-term use |
 | Sensors | `fastrpc`, SLPI | `█████████░` 90% |  |
 | Video decoder | `iris` | `█████████░` 90% | long playback, limits not measured |
-| Video encoder | `iris` | `███████░░░` 70% | camera recording, HEVC on Android |
+| Video encoder | `iris` | `████████░░` 85% | long recording, 4K from the camera |
 | Camera | `camss`, libcamera | `█████████░` 90% | 4K, RAW, 50 MP, OIS |
 | Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `████████░░` 82% | tuning, calibration for each phone, call sound |
 | Mobile data | `ipa`, QMI | `█████████░` 90% | roaming |
@@ -27,7 +31,7 @@
 | Wi-Fi | `ath11k_pci` | `█████████░` 90% | link power in sleep |
 | Bluetooth | `hci_qca` | `████████░░` 80% | calls |
 | NFC | `nxp-nci_i2c` | `██████░░░░` 60% | desktop and Android support |
-| eSIM, GPS |  | `░░░░░░░░░░` 0% | not started |
+| eSIM, GPS |  | `░░░░░░░░░░` 0% | eSIM chip does not answer; GPS not started |
 | postmarketOS | Plasma Mobile | `████████░░` 80% | suspend, packaging |
 | LineageOS 24 | SELinux enforcing | `█████████░` 90% | packaging |
-| File encryption | FBE, on the CPU | `████████░░` 85% | metadata encryption |
+| File encryption | FBE, in the storage controller | `████████░░` 88% | metadata encryption |

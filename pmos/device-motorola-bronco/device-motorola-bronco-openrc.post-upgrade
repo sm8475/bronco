@@ -1,0 +1,3 @@
+#!/bin/sh
+# The sensor processor gives up when its file server is not there soon after boot.
+rc-update add hexagonrpcd-sdsp default
