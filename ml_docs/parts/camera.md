@@ -52,6 +52,20 @@ Android offers photos of 12 MP, 1080p at 30 fps on all three, and 60 fps on the 
 Built, off by default (`full_res`). Android would list the size among the normal ones, and apps would then take it for every photo. It
 must first be offered as a slow or maximum resolution size.
 
+## Other camera apps, and what RAW needs
+
+GCam ports and PhotonCamera (open source, GPL-3) take RAW pictures from Camera2 and do everything after that themselves. Our service offers none:
+level LIMITED, only BACKWARD_COMPATIBLE.
+
+- The Android layer of libcamera accepts only 16-bit RAW; the sensors send packed 10-bit. It has to unpack them.
+- Apps also need the black and white level, colour matrices, noise profile, lens shading map and neutral colour of each picture.
+- Manual exposure and gain per picture (MANUAL_SENSOR) and burst are hard-wired to "no" in libcamera, and the sync latency is unknown.
+- `libgcastartup.so` files are Google's image processing with changed tuning. They only work inside the GCam version they were made for,
+  are closed, and must not be put in our repositories.
+- XML configs only choose settings of the app. They help after RAW and its metadata are right.
+
+To compare: the same scene from a tripod with our photo, PhotonCamera and GCam, in daylight, indoors and in the dark.
+
 ## Open
 
 RAW, 4K, noise in video, optical stabiliser, moving people in merged photos, photos from the hand at 1/15 s.
