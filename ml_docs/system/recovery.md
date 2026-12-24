@@ -8,9 +8,10 @@ The `recovery` partition only holds a ramdisk. The bootloader combines it with t
 the drivers in `vendor_boot` of the same slot, so it has to fit this kernel.
 
 An image for this kernel was started twice on 2026-12-24, without entering a PIN. In the second start
-the picture, partitions, logical partitions and `keymint` worked and touch events arrived. `persist`, `prodpersist`,
+the picture, partitions, logical partitions and `keymint` worked and touch events arrived. Later that day
+a PIN unlocked `/data` too. `persist`, `prodpersist`,
 the modem's stores, `hw` and `cid` had the same checksums before, during and after. `utags` changes at every start, also of Android.
-Not tested: PIN entry, installing a package, backup, wiping.
+Not tested: installing a package, backup, wiping.
 
 - the same partitions are made read-only as on Android before the program starts; `persist` and the
   modem's stores are not in its tables at all
@@ -24,13 +25,13 @@ Not tested: PIN entry, installing a package, backup, wiping.
 | flash `led:torch_1`, `led:switch_1` | `white:flash` |
 | USB `a600000.ssusb/mode` | controller `a600000.usb`, no `mode` file |
 
-Two things the packed image has to do on mainline:
+Three things the packed image has to do on mainline:
 
 - `/dev/block/by-name` is a link made in `init.recovery.qcom.rc`: the name of the storage controller differs from the
   one the bootloader passes. Without it `super`, the secure world driver and `misc` are not found, and the
   uncleared note in `misc` starts recovery again and again. To leave that loop, clear only the first 2 KiB of `misc`.
 - The recovery program lifts the write protection of all partitions at its start (`BLKROSET`). This call is removed.
+- `/data` has to stay mounted once its keys were loaded, because they belong to the mount. The switch for this is
+  `OF_FIX_DECRYPTION_ON_DATA_MEDIA`. Without it every PIN fails with "Unknown password type".
 
 `Atomic commit failed ret=-22` in the log is harmless: the program draws while the screen is off.
-
-Next test: unlock with a PIN, only after the owner agreed.
