@@ -1,7 +1,7 @@
 | Component | Driver | Progress | Open |
 |---|---|---|---|
 | **Linux overall** | postmarketOS | `███████░░░` 74% | average of its rows below |
-| **Android overall** | LineageOS 24 | `███████░░░` 75% | average of its rows below |
+| **Android overall** | LineageOS 24 | `███████░░░` 76% | average of its rows below |
 | Boot, USB shell, logs | ABL, `dwc3` | `██████████` 100% |  |
 | CPU, thermal | `qcom-cpufreq-hw`, `tsens` | `█████████░` 90% | memory clock scaling |
 | Storage | `ufs-qcom` | `█████████░` 95% | link errors at lower bus clocks, so memory stays at full speed |
@@ -16,12 +16,12 @@
 | Touch | `goodix_berlin` | `█████████░` 95% | double tap to wake on Linux |
 | Buttons | `gpio-keys`, `pm8941-pwrkey` | `██████████` 100% |  |
 | Vibration | PM8350B haptics | `████████░░` 85% | Linux |
-| Fingerprint | Egis ET528, trusted app | `████████░░` 80% | long-term use, screen-off unlock |
+| Fingerprint | Egis ET528, trusted app | `████████░░` 88% | long-term use |
 | Sensors | `fastrpc`, SLPI | `█████████░` 90% |  |
 | Video decoder | `iris` | `█████████░` 90% | long playback, limits not measured |
 | Video encoder | `iris` | `█░░░░░░░░░` 10% | freezes the phone, disabled |
 | Camera | `camss`, libcamera | `█████████░` 90% | 4K, RAW, 50 MP, OIS |
-| Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `██████░░░░` 65% | low volume only until speaker protection works |
+| Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `████████░░` 82% | tuning, calibration for each phone, call sound |
 | Mobile data | `ipa`, QMI | `█████████░` 90% | roaming |
 | Calls, SMS | QMI | `████░░░░░░` 40% | incoming calls do not arrive; VoLTE |
 | Wi-Fi | `ath11k_pci` | `█████████░` 90% | link power in sleep |
