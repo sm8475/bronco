@@ -52,20 +52,43 @@ Android offers photos of 12 MP, 1080p at 30 fps on all three, and 60 fps on the 
 Built, off by default (`full_res`). Android would list the size among the normal ones, and apps would then take it for every photo. It
 must first be offered as a slow or maximum resolution size.
 
-## Other camera apps, and what RAW needs
+## RAW
 
-GCam ports and PhotonCamera (open source, GPL-3) take RAW pictures from Camera2 and do everything after that themselves. Our service offers none:
-level LIMITED, only BACKWARD_COMPATIBLE.
+All three cameras offer 16-bit RAW next to the processed picture (`prebuilt/libcamera/0005` in `bronco-android`). Android's own
+`DngCreator` writes a DNG that LibRaw develops with correct colours. Apps still see level LIMITED, and no RAW capability yet.
 
-- The Android layer of libcamera accepts only 16-bit RAW; the sensors send packed 10-bit. It has to unpack them.
-- Apps also need the black and white level, colour matrices, noise profile, lens shading map and neutral colour of each picture.
-- Manual exposure and gain per picture (MANUAL_SENSOR) and burst are hard-wired to "no" in libcamera, and the sync latency is unknown.
-- `libgcastartup.so` files are Google's image processing with changed tuning. They only work inside the GCam version they were made for,
-  are closed, and must not be put in our repositories.
-- XML configs only choose settings of the app. They help after RAW and its metadata are right.
+- The sensors send packed 10-bit, the Android layer unpacks it. The picture has the same crop as the processed one.
+- minigbm must be built for `msm` (`soong_config_set`) and patched, or it has no 16-bit format.
+- `DngCreator` refuses to write without `POST_RAW_SENSITIVITY_BOOST` in the results. We report 100, no extra gain.
+- Colour matrices are worked out at start from the installed tuning file, so no closed value is in the code.
+- With a RAW stream, the 60 fps and 50 MP modes are off.
 
-To compare: the same scene from a tripod with our photo, PhotonCamera and GCam, in daylight, indoors and in the dark.
+Noise, from the difference of two frames with the same settings: variance = light x gain x brightness + read x gain^2 + fixed,
+with brightness from 0 (black) to 1 (white).
+
+| Sensor | light | read | fixed |
+| --- | --- | --- | --- |
+| OV50A | 5.16e-5 | 1.14e-8 | 4.87e-7 |
+| HI1336 | 1.82e-4 | 9.02e-8 | 2.62e-7 |
+| OV32B40 | 1.44e-4 | 7.17e-8 | 3.52e-7 |
+
+The light part follows the gain up to 16x. Above that the OV50A has up to 30 % less. To measure again, run `cam` with `role=raw` and set the
+gain on the sensor subdevice. Name the camera by its path: the numbers change at every start.
+
+Missing: lens shading map, manual exposure and gain (MANUAL_SENSOR), burst, sync latency.
+
+## Compared with other apps
+
+One indoor scene at a high gain, main camera: 15 RAW frames merged by PhotonCamera and developed with LibRaw show small print clearly
+that our photo smears, and have darker blacks and stronger colours. They also have more colour noise. So our noise
+reduction is too strong for fine detail and our tone curve lifts the blacks. Daylight and dark scenes are not compared yet.
+
+- PhotonCamera 0.88 writes into a buffer that it opened for reading, and crashes with minigbm. Its own JPEG is white on our graphics driver,
+  the reason is unknown. The DNG is good.
+- GCam ports were not tried. `libgcastartup.so` files only work inside the version they were made for, are closed, and must not be
+  put in our repositories.
 
 ## Open
 
-RAW, 4K, noise in video, optical stabiliser, moving people in merged photos, photos from the hand at 1/15 s.
+Detail and blacks of photos, the rest of RAW, 4K, noise in video, optical stabiliser, moving people in merged photos, photos from the
+hand at 1/15 s, depth camera for portraits.

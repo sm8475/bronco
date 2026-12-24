@@ -24,7 +24,7 @@
 | Sensors | `fastrpc`, SLPI | `█████████░` 90% |  |
 | Video decoder | `iris` | `█████████░` 90% | long playback, limits not measured |
 | Video encoder | `iris` | `████████░░` 85% | long recording, 4K from the camera |
-| Camera | `camss`, libcamera | `█████████░` 90% | 4K, RAW, 50 MP, OIS |
+| Camera | `camss`, libcamera | `█████████░` 90% | fine detail, 4K, 50 MP, OIS |
 | Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `████████░░` 82% | tuning, calibration for each phone, call sound |
 | Mobile data | `ipa`, QMI | `█████████░` 90% | roaming |
 | Calls, SMS | QMI | `████░░░░░░` 40% | incoming calls do not arrive; VoLTE |
