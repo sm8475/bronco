@@ -21,8 +21,12 @@ controller and by the CPU. Not checked: after system sleep.
 
 ## Limits
 
-- No metadata encryption: sizes, dates and the folder layout are readable. Needs `dm-default-key`, not in mainline.
-- Keys are in the kernel's memory. Hardware-wrapped keys are not tried.
+- No metadata encryption: sizes, dates and the folder layout are readable. Way forward: Google's `dm-default-key` from
+  `android-mainline`, with raw keys. Mainline's successor `dm-inlinecrypt` (in 7.4) refuses requests that already have
+  a file key, so file contents would be encrypted twice, once by the CPU. Turning it on needs one wipe.
+- Keys are in the kernel's memory. Mainline's hardware-wrapped keys need the TrustZone calls 0x08 to 0x0a (generate,
+  prepare, import), which this phone's firmware does not have. It has the older Android way (`wrappedkey_v0`): keys from KeyMint,
+  slots set with calls 0x05 and 0x06. That needs a port of Qualcomm's old key manager code.
 - The bootloader is unlocked. Someone with the phone in hand can install a changed system that records the PIN.
 - Development images have a root console on USB. A release must not.
 
