@@ -18,7 +18,7 @@
 | Vibration | PM8350B haptics | `████████░░` 85% | Linux |
 | Fingerprint | Egis ET528, trusted app | `████████░░` 80% | long-term use, screen-off unlock |
 | Sensors | `fastrpc`, SLPI | `█████████░` 90% |  |
-| Video decoder | `iris` | `█████████░` 90% | long playback; codec service crash after a seek |
+| Video decoder | `iris` | `█████████░` 90% | long playback, limits not measured |
 | Video encoder | `iris` | `█░░░░░░░░░` 10% | freezes the phone, disabled |
 | Camera | `camss`, libcamera | `█████████░` 90% | 4K, RAW, 50 MP, OIS |
 | Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `██████░░░░` 65% | low volume only until speaker protection works |
