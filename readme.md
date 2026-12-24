@@ -1,11 +1,11 @@
 | Component | Driver | Progress | Open |
 |---|---|---|---|
-| **Linux overall** | postmarketOS | `███████░░░` 72% | average of its rows below |
-| **Android overall** | LineageOS 24 | `███████░░░` 74% | average of its rows below |
+| **Linux overall** | postmarketOS | `███████░░░` 74% | average of its rows below |
+| **Android overall** | LineageOS 24 | `███████░░░` 75% | average of its rows below |
 | Boot, USB shell, logs | ABL, `dwc3` | `██████████` 100% |  |
 | CPU, thermal | `qcom-cpufreq-hw`, `tsens` | `█████████░` 90% | memory clock scaling |
 | Storage | `ufs-qcom` | `█████████░` 95% | link errors at lower bus clocks, so memory stays at full speed |
-| Inline encryption | `qcom-ice` | `██████░░░░` 60% | off after a wrong read, the CPU encrypts; fix not tested yet |
+| Inline encryption | `qcom-ice` | `█████████░` 90% | check after system sleep |
 | Secure world | `qcom_qseecom`, KeyMint | `████████░░` 80% | attestation |
 | Sleep | PSCI, `rpmh` | `█████░░░░░` 55% | SoC never reaches deep sleep |
 | Charging, fuel gauge | `qcom_battmgr` | `████████░░` 80% | charge limit |
