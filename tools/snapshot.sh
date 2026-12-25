@@ -2,14 +2,20 @@
 # Read from an existing shell. Do not mount debugfs or change power state.
 uname -r
 cat /proc/uptime
-for file in /sys/power/mem_sleep /sys/power/suspend_stats/{success,fail,last_failed_step} \
-    /sys/class/power_supply/qcom-battmgr-bat/{status,charge_counter,current_now,voltage_now,temp} \
-    /sys/class/power_supply/qcom-battmgr-usb/online; do
-    if [ -r "$file" ]; then
-        printf '%s ' "${file##*/}"
-        cat "$file"
+show_value() {
+    if [ -r "$1" ]; then
+        printf '%s ' "${1##*/}"
+        cat "$1"
     fi
+}
+show_value /sys/power/mem_sleep
+for key in success fail last_failed_step; do
+    show_value "/sys/power/suspend_stats/$key"
 done
+for key in status charge_counter current_now voltage_now temp; do
+    show_value "/sys/class/power_supply/qcom-battmgr-bat/$key"
+done
+show_value /sys/class/power_supply/qcom-battmgr-usb/online
 for state in aosd cxsd ddr; do
     file=/sys/kernel/debug/qcom_stats/$state
     if [ -r "$file" ]; then
