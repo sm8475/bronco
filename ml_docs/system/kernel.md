@@ -46,3 +46,20 @@ Compared with AOSP's list for 6.12. Missing, because upstream Linux does not hav
 To decide before a release: `MODVERSIONS`, `STATIC_USERMODEHELPER`, `DEVMEM`.
 `xt_quota2` (data limits) and moving tasks between cgroups with `CAP_SYS_NICE` are added.
 Android's ashmem is served by memfd: `sys.use_memfd=true` and `policycap memfd_class`.
+
+## Optional Android development build
+
+Run `tools/prepare-kernelsu.sh NEW_DIRECTORY` from bronco with the sibling Linux
+checkout. This prepares separate r28 and KernelSU sources. Set `KSU_SOURCE` to
+a local full KernelSU clone for offline builds.
+
+From the new directory, with the toolchain above, run
+
+    make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 sm8475_defconfig
+    make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 headers
+    make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 LOCALVERSION=-beatrice-r28+ -j$(nproc) security/selinux/
+    make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 LOCALVERSION=-beatrice-r28+ -j$(nproc) Image modules qcom/sm8475-motorola-bronco.dtb
+
+Check `CONFIG_KSU=y` and `CONFIG_ANDROID_BINDER_IPC_RUST=y`. Only the Android
+development boot image should pass `kernelsu.enabled=1`. Build vendor modules
+from the same output. Keep these images private.
