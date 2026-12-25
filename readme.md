@@ -9,7 +9,7 @@ Experimental Linux 7.4 port for the Motorola ThinkPhone. The test device has a T
 
 ## Development status · 2026-12-25
 
-The last Android test images were r28. Results below include earlier builds.
+Android testing has moved from r28 to bronco-next. Results below include earlier builds.
 The current postmarketOS packages still need a first boot. Earlier Linux tests used a hand-built image.
 
 | Area | Observed on the test phone | Still open |
@@ -21,7 +21,7 @@ The current postmarketOS packages still need a first boot. Earlier Linux tests u
 | Cameras | GPU processing, 4K60, maximum-resolution photos, DNG | 60 fps focus, image quality, RAW capability, stabilization |
 | Video | Hardware encoding and decoding | Android HEVC encoding and H.264 thumbnails |
 | Audio | Speakers and microphones | Per-device calibration, headphones, calls |
-| Sensors | Accelerometer, screen rotation, light, proximity, vibration | Gyroscope, compass, resume tests |
+| Sensors | Accelerometer, gyroscope, magnetic field, rotation vector, light, proximity, vibration | Compass accuracy, resume tests |
 | Security | PIN and fingerprint unlock | Persistent retry count, attestation, metadata encryption |
 | Connectivity | Wi-Fi, Bluetooth, cellular data, SMS reception | Wi-Fi recovery, Bluetooth reliability, roaming |
 | Telephony | Incoming indication on 2G | LTE incoming calls, voice routing, IMS, eSIM |

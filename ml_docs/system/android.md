@@ -74,4 +74,7 @@ The published manifest may lag local changes. Keep both test options off for the
 
 - `BRONCO_TEST_PDAF60=1` on `prebuilt/build.sh` applies the local experimental camera patch.
 - `BRONCO_TEST_GNSS=true` at product configuration includes the standalone QMI LOC service,
-  its permissions and SELinux policy. Host tests cover the engine. Android integration and a real fix remain untested.
+  its permissions and SELinux policy. On the next image the framework connects. The modem
+  rejected registration with QMI error 48 until the HAL identified itself as an Android
+  framework client. See [libqmi 532de37e](https://chromium.googlesource.com/external/gitlab.freedesktop.org/mobile-broadband/libqmi/+/532de37e84dac82936b056e28fb71ce4c7af60d6).
+  Standalone mode succeeded but Start returned QMI error 46. No position fix yet.

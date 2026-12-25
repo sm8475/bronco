@@ -8,10 +8,10 @@
 4. Review battery reporting, thermal protection and daily stability. Defer unplugged drain tests.
 5. Build the Android components and postmarketOS packages from pinned sources.
 6. Validate autofocus in daylight, including 1080p60. Compare photos, 4K30 and 4K60.
-7. Test sensors across startup and resume. Add a verified gyroscope and calibrated compass.
+7. Test sensors across startup and resume. Check gyro bias, magnetometer axes, hard-iron calibration and heading against a reference.
 8. Trace rejected display plane configurations and check GPU deadlines. Measure consumption when unplugged testing resumes.
 9. Boot packaged postmarketOS without overwriting Android data.
-10. Bring up GPS, Android NFC, USB host and DisplayPort.
+10. Trace QMI LOC Start error 46 and verify an outdoor GPS fix. Bring up Android NFC, USB host and DisplayPort.
 11. Check calls, voice routing, IMS and eSIM before the full build. Test platform-signed IMS components on our own build.
 12. Build LineageOS 24 userdebug once the shared baseline is stable. Repeat the device tests.
 13. Complete speaker calibration, headphones, Bluetooth calls, RAW, stabilization and high-speed video.

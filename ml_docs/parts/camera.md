@@ -13,6 +13,19 @@ libcamera programs on Linux. Motorola's camera app needs Qualcomm's closed kerne
 Android offers photos of 12 MP, 1080p at 30 fps on all three, 4K at 30 fps on the main and ultrawide cameras, 1080p at 60 fps on these two, and
 4K at 60 fps on the main camera.
 
+## Android compatibility
+
+The legacy Camera API rejects a movable lens that overrides the scene focus mode with
+OFF unless it can focus at calibrated infinity. This broke the QR scanner. Patch 0013
+uses AUTO on movable lenses and OFF on the fixed front lens. It also declares that
+distortion correction is off. The provider passes request and result metadata through
+the AIDL queues, with inline results when the queue is full.
+
+On the next build a Camera1 test app received 1280x720 previews from all three lenses.
+Both rear cameras reported successful autofocus. The front has fixed focus.
+These checks do not measure sharpness. Closing a stream still logs cancellation of
+outstanding requests (libcamera status 2).
+
 ## Preview and videos
 
 The GPU develops the picture, scales it and converts it to NV12, straight into the buffers of the screen and the video encoder

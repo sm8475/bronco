@@ -2,7 +2,7 @@
 
 ## Sensors
 
-Acceleration, light and proximity are behind the sensor processor (SLPI). `hexagonrpcd` attaches to `/dev/fastrpc-sdsp` and
+Acceleration, rotation rate, magnetic field, light and proximity are behind the sensor processor (SLPI). `hexagonrpcd` attaches to `/dev/fastrpc-sdsp` and
 serves the settings files from `bronco-firmware`; **without it, started within seconds after boot, the sensors never appear.** Restarting it needs a restart
 of the phone. The first data can take 20 s.
 
@@ -14,8 +14,16 @@ Android's service in `sensors/` speaks QMI service `0x190` over QRTR. Its messag
 - samples: `0x401`, proximity `0x301`
 - Acceleration already has the axes that Android wants. `iio-sensor-proxy` on Linux expects the opposite sign: use `-x, -y, z` there
 
-Screen rotation uses acceleration. Android exposes no dedicated gyroscope or rotation vector yet.
-The compass is uncalibrated and not offered to apps.
+On the Android next build, start the file server when vendor.modules stops. The module
+loader starts the SLPI. Starting the file server at init let it exit before the FastRPC node
+existed, leaving Android with a sensor list but no events. The bounded wait needs vendor_init
+to be able to stat the device.
+
+Android received acceleration, light, gyroscope and magnetic field samples and supplied a
+rotation vector. The magnetic field starts at unreliable accuracy. A per-boot estimate of
+hard-iron bias needs rotation around all three axes and rejects inconsistent field strengths.
+Check axis signs and headings against a known reference before relying on the compass.
+The new sensors' range, resolution and power metadata still need confirmation from the DSP.
 
 ## Vibration
 
