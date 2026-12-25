@@ -10,7 +10,26 @@ libcamera programs on Linux. Motorola's camera app needs Qualcomm's closed kerne
 | Front OV32B40 | 6528x4896 at 15, 3264x2448 at 30 |
 | Depth GC02M1B | 1600x1200, monochrome, not offered to apps |
 
-Android offers photos of 12 MP, 1080p at 30 fps on all three, and 60 fps on the main and ultrawide cameras.
+Android offers photos of 12 MP, 1080p at 30 fps on all three, 4K at 30 fps on the main and ultrawide cameras, 1080p at 60 fps on these two, and
+4K at 60 fps on the main camera.
+
+## Preview and videos
+
+The GPU develops the picture, scales it and converts it to NV12, straight into the buffers of the screen and the video encoder
+(`prebuilt/libcamera/0010` in `bronco-android`). Where no photo can come of a picture, it develops only every other pixel. In dim light photo
+mode needs complete pictures, because photos are merged from the last ones.
+
+| Dim room, camera service | Before | Now |
+| --- | --- | --- |
+| Processor, photo mode at 15 fps | 697 million cycles/s | 320 |
+| GPU, photo mode at 15 fps | 61 million cycles/s | 130 |
+| Processor, video 1080p30 | not measured | about 490 |
+| Processor, video 1080p60 | not measured | 410, no lost frames in 381 |
+
+4K at 60 fps gives 60.02 fps with no lost frames in 442. It needs the GPU's vote for memory speed, see [power](power.md); without it,
+48 to 51 fps.
+
+Not measured yet: what this means for the battery. Statistics for exposure, white balance and focus still run on the processor.
 
 ## Kernel
 
@@ -24,14 +43,29 @@ Android offers photos of 12 MP, 1080p at 30 fps on all three, and 60 fps on the 
 ## Focus
 
 - The lens moves only within the range that the factory stored in the EEPROM, plus an eighth.
+- The OV50A sends its phase detection pixels as a second stream, 2048x768 on virtual channel 1. Left and right
+  samples take turns on a line. The shift between them tells direction and distance, so the lens goes there directly:
+  about 0.3 s in the simulation, without going past the best position. Measured here: 0.91 samples for 1000 lens units, and the
+  sharpest picture is 200 units below the position without a shift. Only the 4096x3072 mode uses it so far.
+- Android has a focus mode of its own for videos. There the lens glides, waits a little longer before it leaves a place, and does not scan
+  while the picture is in focus. In very dark or plain scenes contrast still has to scan. 1080p at 60 fps has no phase detection yet.
+- All video nodes that are linked to the camera receiver have to be started before the sensor starts.
+- Contrast takes over in the dark and on plain things, checks the result after a tap, and does all the work for the other cameras.
 - Sharpness is measured in 5 x 5 cells on every frame while the lens moves; each cell votes for a distance, and the
-  middle and near things count a little more. A pass with small steps follows. About 0.6 s for a scan.
+  middle and near things count more. A pass with small steps follows. About 1 s for a scan.
 - Sharpness is the product of the differences on two neighbouring lines of one colour. Noise is on one
   line, detail on both; otherwise dim scenes focus on noise.
 - A lens movement shows three frames later.
-- A new scan starts when a third of the area changed.
+- A new scan starts when a third of the area changed and the camera is not on the move.
 - `focus_map.cpp` does not know cameras, so simulated scenes test it on a PC.
 - For close-ups use the ultrawide (2.5 cm); the main camera stops at 10 cm.
+
+## Traps
+
+- A library named like one of the system's in `/vendor/lib64`, such as an empty `libEGL.so`, hides the real one from the camera service. It then
+  develops the picture on the processor, and logs only "falling back to CPU debayer".
+- The camera service needs the SELinux permission to use file descriptors of the display composer. Without it, closing an app can end in
+  "The camera device has encountered a serious error".
 
 ## Photos
 
@@ -47,10 +81,14 @@ Android offers photos of 12 MP, 1080p at 30 fps on all three, and 60 fps on the 
   time. They are closed: never commit the result.
 - The steady flash light runs at 39 mA. The device tree allows 125 mA; more than 39 mA was not tested.
 
-## 50 MP
+## Photos of all pixels
 
-Built, off by default (`full_res`). Android would list the size among the normal ones, and apps would then take it for every photo. It
-must first be offered as a slow or maximum resolution size.
+50 MP on the main camera (8176x6144) and 32 MP on the front one (6512x4896), as JPEG. Apps get them with Android's pixel mode "maximum
+resolution" (`SENSOR_PIXEL_MODE`). They are not among the normal sizes, or apps would take them for every photo. LineageOS's camera app
+cannot choose this mode, because CameraX does not have it.
+
+- In dim light the photo is enlarged from one with joined pixels, because single pixels need 2.7 times the gain.
+- The kernel offers these sensor modes with `bronco_cam.full_res=1`. Android sets it at start.
 
 ## RAW
 
@@ -80,8 +118,10 @@ Missing: lens shading map, manual exposure and gain (MANUAL_SENSOR), burst, sync
 ## Compared with other apps
 
 One indoor scene at a high gain, main camera: 15 RAW frames merged by PhotonCamera and developed with LibRaw show small print clearly
-that our photo smears, and have darker blacks and stronger colours. They also have more colour noise. So our noise
-reduction is too strong for fine detail and our tone curve lifts the blacks. Daylight and dark scenes are not compared yet.
+that our photo smears, and have darker blacks and stronger colours. They also have more colour noise. Two things were changed
+after that. Noise reduction compares the detail of five by five pixels with that of the evenest places; judging single pixels lost half
+of the weak detail in dim light, whatever its settings. Dark areas are brightened by less than half as much. Daylight and very dark scenes are
+not compared yet.
 
 - PhotonCamera 0.88 writes into a buffer that it opened for reading, and crashes with minigbm. Its own JPEG is white on our graphics driver,
   the reason is unknown. The DNG is good.
