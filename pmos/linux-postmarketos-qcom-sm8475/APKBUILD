@@ -1,8 +1,8 @@
 maintainer="iljasrb <173992839+iljasrb@users.noreply.github.com>"
 pkgname=linux-postmarketos-qcom-sm8475
 pkgver=7.4.0
-pkgrel=0
-_commit="15dae1de1ce43efdcf45945aa3ea293541707e43"
+pkgrel=1
+_commit="7a1fe1d209d15746cf1a341572854766000de9d6"
 pkgdesc="Mainline kernel for the ThinkPhone (Beatrice)"
 arch="aarch64"
 _carch="arm64"
@@ -31,12 +31,14 @@ builddir="$srcdir/linux-$_commit"
 
 _make() {
 	unset LDFLAGS
-	make ARCH="$_carch" LLVM=1 LOCALVERSION=-beatrice-r13+ \
+	make ARCH="$_carch" LLVM=1 LOCALVERSION=-beatrice-r28+ \
 		KBUILD_BUILD_VERSION="$((pkgrel + 1))-postmarketos" "$@"
 }
 
 build() {
 	_make sm8475_defconfig
+	# Missing Rust tools silently drop Binder.
+	grep -qx 'CONFIG_ANDROID_BINDER_IPC_RUST=y' .config || return 1
 	_make
 }
 
@@ -53,5 +55,5 @@ package() {
 }
 
 sha512sums="
-71ce547185739c92ddd681d5cc4cb0e8f9c497356e970e460223fa4a00c5f0d9b0bc144eb68a79b1833e5da6a4815970dc7ddc2ba017527eb355372b9b4f7f6c  linux-15dae1de1ce43efdcf45945aa3ea293541707e43.tar.gz
+6680be70f62892d0d41e8be9a1a2df0055a4c9768c46d6985508cc7a47e54249615d55e5abc183f4399ca9d3c32d8c84096a9b5e6fbce90dad80a24dcb067ca1  linux-7a1fe1d209d15746cf1a341572854766000de9d6.tar.gz
 "
