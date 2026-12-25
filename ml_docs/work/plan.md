@@ -9,7 +9,7 @@
 5. Build the Android components and postmarketOS packages from pinned sources.
 6. Validate autofocus in daylight, including 1080p60. Compare photos, 4K30 and 4K60.
 7. Test sensors across startup and resume. Add a verified gyroscope and calibrated compass.
-8. Check display composition and GPU deadlines. Measure consumption when unplugged testing resumes.
+8. Trace rejected display plane configurations and check GPU deadlines. Measure consumption when unplugged testing resumes.
 9. Boot packaged postmarketOS without overwriting Android data.
 10. Bring up GPS, Android NFC, USB host and DisplayPort.
 11. Check calls, voice routing, IMS and eSIM before the full build. Test platform-signed IMS components on our own build.

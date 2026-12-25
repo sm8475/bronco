@@ -15,7 +15,7 @@ The current postmarketOS packages still need a first boot. Earlier Linux tests u
 | Area | Observed on the test phone | Still open |
 |---|---|---|
 | Boot and storage | USB console, UFS with memory scaling, file encryption | Long-term use, encrypted storage after sleep |
-| Display and GPU | 60–144 Hz, touch, GPU acceleration, frame deadline fix | Hardware composition, panel identification, other panels |
+| Display and GPU | 60–144 Hz, touch, GPU acceleration, frame deadline fix | Composition fallbacks, panel identification, other panels |
 | Power | Battery reporting, CPU and GPU throttling, full SoC sleep in s2idle | Surface temperature limits, sleep reliability and drain with cellular service |
 | USB | Device mode, reconnect after sleep with role switching | Host mode and DisplayPort |
 | Cameras | GPU processing, 4K60, maximum-resolution photos, DNG | 60 fps focus, image quality, RAW capability, stabilization |

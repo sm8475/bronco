@@ -27,6 +27,17 @@ Adreno 730, `msm` with Mesa Turnip and freedreno; GLES on Android is ANGLE.
   warm restart after a hang. All fixed, patches by others.
 - 60 s of full load at 900 MHz: 84.8 °C at most, the driver lowered the clock by itself.
 
+## Composition
+
+The r22 Android report counted 54,399 frames, 6,566 failed test commits and zero failed
+present commits. The composer estimated 42.9% of pixel operations off the GPU
+(`1 - gpu_pixops / total_pixops`). A single layer dump showing only CLIENT layers
+does not describe the whole run.
+
+Compare two `dumpsys SurfaceFlinger` reports around the same interaction. Use differences
+in total frames, failed test commits and pixel operations. If failures rise, capture the
+validation error and check plane formats, scaling, rotation and blending before changing policy.
+
 ## Touch
 
 Goodix GT9916P on SPI, `goodix_berlin`. Motorola ships different touch firmware for each display.
