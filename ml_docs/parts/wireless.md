@@ -13,8 +13,13 @@ WCN6855 hw2.1 on PCIe, `ath11k`, with Motorola's firmware and board data.
 - The link needs no L0s.
 - Without a known set of addresses, take them from the command line, where the bootloader puts them.
 
-Open: after a firmware crash the recovery can loop; Android does not reconnect with the screen off (no scheduled scan in ath11k); the
-hand-over of the link to the audio processor, needed for [deep sleep](power.md).
+The audio processor takes over the PCIe link in [deep sleep](power.md).
+Scan ages use boot time since r24. This fixed missing networks after a router restart.
+
+Older logs show repeated firmware crashes during recovery. The reset worker has a failure limit.
+Capture reset completion and the failure count before concluding that retries are unbounded.
+Android screen-off reconnection remains open. Suspend network detection in wow.c and
+normal scheduled scans through mac80211 are separate paths.
 
 ## Bluetooth
 

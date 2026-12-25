@@ -48,7 +48,9 @@ Not measured yet: what this means for the battery. Statistics for exposure, whit
   about 0.3 s in the simulation, without going past the best position. Measured here: 0.91 samples for 1000 lens units, and the
   sharpest picture is 200 units below the position without a shift. Only the 4096x3072 mode uses it so far.
 - Android has a focus mode of its own for videos. There the lens glides, waits a little longer before it leaves a place, and does not scan
-  while the picture is in focus. In very dark or plain scenes contrast still has to scan. 1080p at 60 fps has no phase detection yet.
+  while the picture is in focus. In very dark or plain scenes contrast still has to scan. The kernel also describes a 1920x540 phase stream for 1080p60.
+  Its libcamera entry is experimental pending daylight tests. Check near and far targets,
+  moving subjects and tap focus against the default build.
 - All video nodes that are linked to the camera receiver have to be started before the sensor starts.
 - Contrast takes over in the dark and on plain things, checks the result after a tap, and does all the work for the other cameras.
 - Sharpness is measured in 5 x 5 cells on every frame while the lens moves; each cell votes for a distance, and the

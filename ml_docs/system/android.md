@@ -43,7 +43,7 @@ Read [the rules](../work/rules.md) before you flash anything.
 | Vibration, power | own services |
 | Bluetooth, Wi-Fi, health, USB, boot control | AOSP and LineageOS |
 
-- `manifest/bronco.xml` pins every extra project to a commit.
+- `manifest/bronco.xml` pins the kernel and firmware by commit. The device tree follows `lineage-24.0`.
 - `patches/apply.sh` applies the patches; each says what it changes and why.
 - `proprietary/files.txt` lists the few closed files with checksums.
 - `prebuilt/build.sh` builds Mesa, libcamera and the sound topology, for which Android has no rules here.
@@ -68,3 +68,10 @@ Read [the rules](../work/rules.md) before you flash anything.
   hide it by leaving out the `misc` partition.
 
 SELinux is enforcing from the first start.
+
+For local builds, use the manifest and device tree from the same checkout.
+The published manifest may lag local changes. Keep both test options off for the baseline.
+
+- `BRONCO_TEST_PDAF60=1` on `prebuilt/build.sh` applies the local experimental camera patch.
+- `BRONCO_TEST_GNSS=true` at product configuration includes the standalone QMI LOC service,
+  its permissions and SELinux policy. Host tests cover the engine. Android integration and a real fix remain untested.

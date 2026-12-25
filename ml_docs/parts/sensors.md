@@ -2,7 +2,7 @@
 
 ## Sensors
 
-Acceleration, rotation, light and proximity are behind the sensor processor (SLPI). `hexagonrpcd` attaches to `/dev/fastrpc-sdsp` and
+Acceleration, light and proximity are behind the sensor processor (SLPI). `hexagonrpcd` attaches to `/dev/fastrpc-sdsp` and
 serves the settings files from `bronco-firmware`; **without it, started within seconds after boot, the sensors never appear.** Restarting it needs a restart
 of the phone. The first data can take 20 s.
 
@@ -14,6 +14,7 @@ Android's service in `sensors/` speaks QMI service `0x190` over QRTR. Its messag
 - samples: `0x401`, proximity `0x301`
 - Acceleration already has the axes that Android wants. `iio-sensor-proxy` on Linux expects the opposite sign: use `-x, -y, z` there
 
+Screen rotation uses acceleration. Android exposes no dedicated gyroscope or rotation vector yet.
 The compass is uncalibrated and not offered to apps.
 
 ## Vibration
@@ -24,4 +25,5 @@ restart. Very soft ticks are left silent, because the motor has no waveform for 
 
 ## USB
 
-Device mode at 5 Gbit/s in both directions of the plug, through the PS5169 redriver. Host mode, role switch and DisplayPort are not done.
+Device mode at 5 Gbit/s in both directions of the plug, through the PS5169 redriver. Role switching restored USB reconnect after sleep in r25. The kernel builds dual-role DWC3 and xHCI.
+Host mode remains untested. DisplayPort still needs a verified display path and lane routing.

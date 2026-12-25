@@ -1,17 +1,24 @@
-# Open work
+# Development order
 
-State 2026-12-25, in this order.
+2026-12-25. Keep one kernel and configuration for both systems.
 
-1. **Battery:** measure idle drain without a cable, sleep without Wi-Fi, let the display hardware instead of the GPU put the screen together. Goal: better than stock.
-2. **Speakers:** a calibration that every owner can run, then headphones.
-3. **Camera:** phase detection at 60 fps, colours and contrast against stock, the rest of RAW, 1080p at 120 and 240 fps, 8K, HDR10, noise in video, a camera app that can choose 50 MP, electronic and optical stabiliser.
-4. **eSIM.**
-5. **Calls:** VoLTE, incoming calls, sound, then emergency calls. The first release waits for this.
-6. **Recovery:** installing, backup and wiping are not tested.
-7. **postmarketOS** from packages: first start, sound, sleep.
-8. **Release:** images without root console and development access, own signing keys, installer that checks model and display.
-9. GPS, NFC on Android, USB host mode, DisplayPort, Bluetooth calls, compass, the two missing cooling limits by surface.
-10. CSOT displays, the other models, two systems next to each other, sending patches upstream.
+1. Verify r28 images, modules, firmware and boot logs. Keep a matching fallback set.
+2. Keep the build instructions and package pins in sync.
+3. Check Wi-Fi recovery, screen-off reconnect, Bluetooth and USB after suspend.
+4. Review battery reporting, thermal protection and daily stability. Defer unplugged drain tests.
+5. Build the Android components and postmarketOS packages from pinned sources.
+6. Validate autofocus in daylight, including 1080p60. Compare photos, 4K30 and 4K60.
+7. Test sensors across startup and resume. Add a verified gyroscope and calibrated compass.
+8. Check display composition and GPU deadlines. Measure consumption when unplugged testing resumes.
+9. Boot packaged postmarketOS without overwriting Android data.
+10. Bring up GPS, Android NFC, USB host and DisplayPort.
+11. Check calls, voice routing, IMS and eSIM before the full build. Test platform-signed IMS components on our own build.
+12. Build LineageOS 24 userdebug once the shared baseline is stable. Repeat the device tests.
+13. Complete speaker calibration, headphones, Bluetooth calls, RAW, stabilization and high-speed video.
+14. Verify recovery, encryption, retry limits, signing, updates and model checks. Remove development access for release.
+15. Support other panels, variants and dual boot.
+
+Working calls, including emergency calling, are required for release. Never place emergency test calls.
 
 # Full feature parity with a desktop Linux
 
@@ -41,7 +48,7 @@ the current kernel, so test each and note the result here:
 | Emergency calls refused | working calls |
 | Count of wrong fingers only in memory | store it |
 
-# Not tested with the current kernel
+# Retest on a matched build
 
-A SIM, a finger on the reader, video recording. System sleep was tried for some seconds at a time. All of them worked with the kernel before it, which differs in configuration and
-in the removed workarounds.
+Check SIM registration, fingerprint unlock, video recording, encrypted storage and repeated suspend.
+Keep the Wi-Fi-off resume test separate with a watchdog and a person present. See [rules](rules.md).

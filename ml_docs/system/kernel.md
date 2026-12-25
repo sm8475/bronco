@@ -1,16 +1,16 @@
 # Kernel
 
-The ThinkPhone's kernel is called **Beatrice**: `uname -r` says `7.4.0-beatrice-r13+`. The builds for the phone set
-the name with `LOCALVERSION=-beatrice-r13+`, where `r13` is the release of the tag `v7.4.0-sm8475-r13`. The kernel
-repository is for the chip and stays neutral.
+Beatrice r28 uses commit `7a1fe1d209d15746cf1a341572854766000de9d6`.
+Both build recipes set `LOCALVERSION=-beatrice-r28+`. The earlier r28 test image
+was kernel build #120 and retained the r18+ suffix. Do not mix its modules with a new build.
 
 [sm8475/linux](https://github.com/sm8475/linux) has one branch, `main`: one commit with the release from
 kernel.org, now 7.4, then the work of other authors with their names, then ours, one commit per topic.
 Each message names its sources. GPL-2.0.
 
-- For a new Linux version the patches move to it and the history of `main` is replaced.
-- Tags such as `v7.4.0-sm8475-r13` mark tested versions and never move. Android uses a tag, postmarketOS a
-  commit.
+For a new Linux version the patches move to it and the history of `main` is replaced.
+Tags mark tested versions. The last tag is `v7.4.0-sm8475-r22`.
+Android and postmarketOS pin the same commit, including for untagged development builds.
 
 One source and one configuration (`sm8475_defconfig`) serve Android and Linux. Differences
 belong in user space.
@@ -18,7 +18,7 @@ belong in user space.
 ## Build
 
     make ARCH=arm64 LLVM=1 sm8475_defconfig
-    make ARCH=arm64 LLVM=1 LOCALVERSION=-beatrice-r13+ -j$(nproc) Image modules dtbs
+    make ARCH=arm64 LLVM=1 LOCALVERSION=-beatrice-r28+ -j$(nproc) Image modules dtbs
 
 Needs clang and lld, plus rustc with its sources and bindgen: mainline only has the Rust
 version of Android's binder since 7.4. LineageOS builds the kernel itself.
@@ -34,17 +34,10 @@ used `clk_ignore_unused`, `pd_ignore_unused`, `regulator_ignore_unused` and
 `fw_devlink=permissive`; all four are gone and must not come back. See also
 [the SMMU option](../work/rules.md).
 
-## Fixes that belong upstream
+## Maintenance
 
-| Topic | State |
-| --- | --- |
-| DSI clock kept on in sleep | in Linux 7.5, drop then |
-| Speaker protection for WSA88xx, by Srinivas Kandagatla | in review (v6). Ours is a backport plus the older module ids of this chip |
-| Clock and power of the inline encryption engine | in review |
-| Vibration, `qcom-spmi-haptics` | in review (v7), other chip only. Replace ours when it supports PM8350B |
-| Watchdog with Qualcomm's own hypervisor id | reviewed |
-| CAMSS for SM8450 | in review |
-| Everything in `drm/msm`, `iris`, `ath11k`, `ufs`, `nxp-nci`, `qcom_battmgr` that is not about this phone | to be sent |
+Keep the local fixes when rebasing. Check for equivalent changes in each new Linux version.
+The DSI sleep fix, speaker protection, inline encryption, haptics, watchdog and CAMSS need particular attention.
 
 ## Android options
 

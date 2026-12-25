@@ -47,5 +47,8 @@ All must go before a counter moves, so use the counters to judge a change. One t
 with the watchdog armed.
 `clk_summary` and `regulator_summary` wake what they show: read `runtime_status` and the power domains first.
 
-Measured on 2026-12-22, before any sleep, screen off: 330 mA, 1.45 W. Not measured since.
+Measured on 2026-12-22, before any sleep, screen off: 330 mA, 1.45 W. On an earlier r22 run with airplane mode and Wi-Fi, the charge counter fell by
+17 mAh in 7.7 h (2.2 mA average) with 96% deep sleep. Later a Bluetooth UART failure kept
+the phone awake at about 63 mA. The interrupt fix passed short sleeps. The rare failure
+has not been reproduced. These figures do not establish normal cellular drain.
 A wake lock keeps the phone awake while a computer is connected, because suspending the USB link wakes it at once.

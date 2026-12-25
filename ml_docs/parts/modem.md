@@ -35,6 +35,15 @@ servers, SIM authentication for IMS.
   modem's own "ims" profile. libqmi does not list it.
 - Parts of the IMS stack share user ids with the system, so the system has to be signed with the same key.
 
+## Before a platform build
+
+The pinned radio service declares only slot 1 and has no `IRadioIms`. Mock tests cover
+circuit-switched call indications and dialing. Verify the voice graph and routes separately.
+The QMI decoder retains all cards. The Android configuration service returns one slot.
+`Card::is_empty_slot()` maps error 3 with no applications to an empty slot. This is a
+removable SIM heuristic. Preserve the raw error for the embedded slot during diagnosis.
+Check the variant and a real slot 2 response before advertising eUICC support.
+
 ## eSIM
 
 Only `ROWE` and `NAE` phones have one. **Not working, cause unknown** (2026-12-24).

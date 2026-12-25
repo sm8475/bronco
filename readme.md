@@ -2,36 +2,29 @@
 
 <h3 align="center">Beatrice: ThinkPhone mainline kernel</h3>
 
-| Component | Driver | Progress | Open |
-|---|---|---|---|
-| **Linux overall** | postmarketOS | `███████░░░` 77% | average of its rows below |
-| **Android overall** | LineageOS 24 | `███████░░░` 78% | average of its rows below |
-| Boot, USB shell, logs | ABL, `dwc3` | `██████████` 100% |  |
-| CPU, thermal | `qcom-cpufreq-hw`, `tsens` | `█████████░` 90% | memory clock scaling |
-| Storage | `ufs-qcom` | `█████████░` 95% | link errors at lower bus clocks, so memory stays at full speed |
-| Inline encryption | `qcom-ice` | `█████████░` 90% | check after system sleep |
-| Secure world | `qcom_qseecom`, KeyMint | `████████░░` 80% | attestation |
-| Sleep | PSCI, `rpmh` | `█████░░░░░` 55% | SoC never reaches deep sleep |
-| Charging, fuel gauge | `qcom_battmgr` | `████████░░` 80% | charge limit |
-| USB-C, PD | `ucsi_glink`, `ps5169` | `████████░░` 85% | role switch |
-| USB host, DisplayPort |  | `░░░░░░░░░░` 0% | not started |
-| Panel | `msm` DPU/DSI, `nt37703` | `█████████░` 93% | only Tianma v2 panels work |
-| GPU | `msm`, Mesa Turnip/freedreno | `████████░░` 85% | long-term stability |
-| Touch | `goodix_berlin` | `█████████░` 95% | double tap to wake on Linux |
-| Buttons | `gpio-keys`, `pm8941-pwrkey` | `██████████` 100% |  |
-| Vibration | PM8350B haptics | `████████░░` 85% | Linux |
-| Fingerprint | Egis ET528, trusted app | `████████░░` 88% | long-term use |
-| Sensors | `fastrpc`, SLPI | `█████████░` 90% |  |
-| Video decoder | `iris` | `█████████░` 90% | long playback, limits not measured |
-| Video encoder | `iris` | `████████░░` 85% | long recording, 4K from the camera |
-| Camera | `camss`, libcamera | `█████████░` 90% | fine detail, 4K, 50 MP, OIS |
-| Speakers, microphones | `q6apm`, `wcd938x`, `wsa883x` | `████████░░` 82% | tuning, calibration for each phone, call sound |
-| Mobile data | `ipa`, QMI | `█████████░` 90% | roaming |
-| Calls, SMS | QMI | `████░░░░░░` 40% | incoming calls do not arrive; VoLTE |
-| Wi-Fi | `ath11k_pci` | `█████████░` 90% | link power in sleep |
-| Bluetooth | `hci_qca` | `████████░░` 80% | calls |
-| NFC | `nxp-nci_i2c` | `██████░░░░` 60% | desktop and Android support |
-| eSIM, GPS |  | `░░░░░░░░░░` 0% | eSIM chip does not answer; GPS not started |
-| postmarketOS | Plasma Mobile | `████████░░` 80% | suspend, packaging |
-| LineageOS 24 | SELinux enforcing | `█████████░` 90% | packaging |
-| File encryption | FBE, in the storage controller | `████████░░` 88% | metadata encryption |
+Experimental Linux 7.4 port for the Motorola ThinkPhone. The test device has a Tianma v2 panel.
+**Calls and emergency calling are unavailable. Keep another phone for calls.**
+
+[Documentation](ml_docs/README.md) · [Development plan](ml_docs/work/plan.md) · [Safety](ml_docs/work/rules.md)
+
+## Development status · 2026-12-25
+
+The last Android test images were r28. Results below include earlier builds.
+The current postmarketOS packages still need a first boot. Earlier Linux tests used a hand-built image.
+
+| Area | Observed on the test phone | Still open |
+|---|---|---|
+| Boot and storage | USB console, UFS with memory scaling, file encryption | Long-term use, encrypted storage after sleep |
+| Display and GPU | 60–144 Hz, touch, GPU acceleration, frame deadline fix | Hardware composition, panel identification, other panels |
+| Power | Battery reporting, CPU and GPU throttling, full SoC sleep in s2idle | Surface temperature limits, sleep reliability and drain with cellular service |
+| USB | Device mode, reconnect after sleep with role switching | Host mode and DisplayPort |
+| Cameras | GPU processing, 4K60, maximum-resolution photos, DNG | 60 fps focus, image quality, RAW capability, stabilization |
+| Video | Hardware encoding and decoding | Android HEVC encoding and H.264 thumbnails |
+| Audio | Speakers and microphones | Per-device calibration, headphones, calls |
+| Sensors | Accelerometer, screen rotation, light, proximity, vibration | Gyroscope, compass, resume tests |
+| Security | PIN and fingerprint unlock | Persistent retry count, attestation, metadata encryption |
+| Connectivity | Wi-Fi, Bluetooth, cellular data, SMS reception | Wi-Fi recovery, Bluetooth reliability, roaming |
+| Telephony | Incoming indication on 2G | LTE incoming calls, voice routing, IMS, eSIM |
+| Location and NFC | NFC tag reading on the earlier Linux image | GPS, Android NFC |
+| Recovery | PIN decryption | Installation, backup and wipe |
+| Operating systems | Android development images, earlier Plasma Mobile image | Clean LineageOS 24 build and packaged postmarketOS |

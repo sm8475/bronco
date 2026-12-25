@@ -5,17 +5,20 @@ package, one firmware package.
 
 Link the three folders into `device/testing` of a pmaports checkout, then:
 
+    pmbootstrap build firmware-motorola-bronco
     pmbootstrap build linux-postmarketos-qcom-sm8475
     pmbootstrap build device-motorola-bronco
 
 - Needs pmbootstrap 3.13.1; 3.13.0 cannot read the package index of Alpine edge.
 - It stops with "Command failed: adb kill-server" while another program uses port 5038.
 - The kernel and firmware packages name a commit and its checksum. Change both together.
-- The image starts through `vendor_boot` (device tree, start files) and `boot` (kernel). `dtbo` and
+- The intended layout uses `vendor_boot` (device tree, start files) and `boot` (kernel). `dtbo` and
   `vbmeta` must stay as they are.
 - `pmbootstrap flasher flash_rootfs` writes to `userdata`: **it erases everything Android has stored.**
 
-**State: the packages are new. Only the firmware package was built so far, and nothing was started on a phone.** Until 2026-12-24 postmarketOS ran from a hand-made
+**Status, 2026-12-25.** pmbootstrap 3.13.1 resolved the three packages for aarch64.
+Only the firmware package has been built. The r28 kernel and device packages need a native
+build environment and a first boot. Check early sensor service startup on the chosen init system. Until 2026-12-24 postmarketOS ran from a hand-made
 image in `super`, with the same kernel source. That image is gone. What it showed:
 
 | Worked | Did not |
